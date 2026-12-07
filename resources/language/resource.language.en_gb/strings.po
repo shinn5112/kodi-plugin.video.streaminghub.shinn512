@@ -1,0 +1,60 @@
+# Kodi language file for plugin.video.streaminghub.shinn512
+msgid ""
+msgstr ""
+"Project-Id-Version: plugin.video.streaminghub.shinn512\n"
+"Language: en_GB\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgctxt "#30000"
+msgid "Streaming services"
+msgstr ""
+
+msgctxt "#30001"
+msgid "Continue watching"
+msgstr ""
+
+msgctxt "#30002"
+msgid "Add or remove streaming add-ons..."
+msgstr ""
+
+msgctxt "#30003"
+msgid "Choose streaming add-ons"
+msgstr ""
+
+msgctxt "#30010"
+msgid "Move earlier"
+msgstr ""
+
+msgctxt "#30011"
+msgid "Move later"
+msgstr ""
+
+msgctxt "#30012"
+msgid "Remove from streaming"
+msgstr ""
+
+msgctxt "#30013"
+msgid "Remove from continue watching"
+msgstr ""
+
+msgctxt "#30020"
+msgid "No video add-ons are installed yet."
+msgstr ""
+
+msgctxt "#30030"
+msgid "General"
+msgstr ""
+
+msgctxt "#30031"
+msgid "Manage streaming add-ons"
+msgstr ""
+
+msgctxt "#30032"
+msgid "Items kept in Continue watching"
+msgstr ""
+
+msgctxt "#30033"
+msgid "Clear Continue watching"
+msgstr ""
