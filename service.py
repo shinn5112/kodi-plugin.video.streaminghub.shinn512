@@ -71,6 +71,8 @@ class TrackingPlayer(xbmc.Player):
     def save(self):
         if self.entry is not None:
             storage.record_progress(dict(self.entry))
+            # The add-on's own feed changes after watching, so refetch it
+            storage.invalidate_cache(self.entry['addon'] + ':')
 
     def onPlayBackStopped(self):
         self.save()

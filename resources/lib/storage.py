@@ -92,3 +92,24 @@ def _limit():
         return max(1, int(ADDON.getSetting('history_size') or 30))
     except ValueError:
         return 30
+
+
+def get_cache(key, max_age):
+    cached = _load().get('cache', {}).get(key)
+    if cached and time.time() - cached['time'] < max_age:
+        return cached['items']
+    return None
+
+
+def set_cache(key, items):
+    data = _load()
+    data.setdefault('cache', {})[key] = {'time': time.time(), 'items': items}
+    _save(data)
+
+
+def invalidate_cache(prefix):
+    data = _load()
+    cache = data.get('cache', {})
+    for key in [k for k in cache if k.startswith(prefix)]:
+        del cache[key]
+    _save(data)

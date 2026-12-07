@@ -14,6 +14,11 @@
 					<constraints><minimum>5</minimum><step>5</step><maximum>100</maximum></constraints>
 					<control type="slider" format="integer"><popup>false</popup></control>
 				</setting>
+				<setting id="use_adapters" type="boolean" label="30034">
+					<level>0</level>
+					<default>true</default>
+					<control type="toggle"/>
+				</setting>
 				<setting id="clear" type="action" label="30033">
 					<level>0</level>
 					<data>RunPlugin(plugin://plugin.video.streaminghub.shinn512/?action=clear)</data>

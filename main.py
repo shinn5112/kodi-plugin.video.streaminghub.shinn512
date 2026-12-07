@@ -7,7 +7,7 @@ import xbmcaddon
 import xbmcgui
 import xbmcplugin
 
-from resources.lib import storage
+from resources.lib import adapters, storage
 
 ADDON = xbmcaddon.Addon()
 BASE_URL = 'plugin://%s/' % ADDON.getAddonInfo('id')
@@ -88,9 +88,25 @@ def list_services():
     finish(items)
 
 
+def continue_entries():
+    """Add-on specific feeds first (authoritative), then locally tracked items of the other add-ons."""
+    entries = []
+    covered = set()
+    if ADDON.getSettingBool('use_adapters'):
+        for addon_id in storage.get_services():
+            if not adapters.has_feed(addon_id, 'continue'):
+                continue
+            fetched = adapters.fetch(addon_id, 'continue')
+            if fetched:
+                entries.extend(fetched)
+                covered.add(addon_id)
+    entries.extend(e for e in storage.get_history() if e['addon'] not in covered)
+    return entries
+
+
 def list_continue():
     items = []
-    for entry in storage.get_history():
+    for entry in continue_entries():
         item = xbmcgui.ListItem(entry.get('title') or entry['path'])
         tag = item.getVideoInfoTag()
         tag.setTitle(entry.get('title', ''))
@@ -106,10 +122,13 @@ def list_continue():
         tag.setDuration(int(entry['total']))
         item.setArt(entry.get('art', {}))
         item.setProperty('IsPlayable', 'true')
-        item.addContextMenuItems([
-            (tr(30013), 'RunPlugin(%s)' % url(action='forget', path=entry['path'])),
-        ])
-        items.append((url(action='resume', path=entry['path'], position=int(entry['position'])), item, False))
+        if not entry.get('adapter'):
+            item.addContextMenuItems([
+                (tr(30013), 'RunPlugin(%s)' % url(action='forget', path=entry['path'])),
+            ])
+        # Add-on feeds resume through the add-on itself, so play their URL directly
+        target = entry['path'] if entry.get('adapter') else url(action='resume', path=entry['path'], position=int(entry['position']))
+        items.append((target, item, False))
     finish(items, 'episodes')
 
 

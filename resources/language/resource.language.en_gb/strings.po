@@ -58,3 +58,7 @@ msgstr ""
 msgctxt "#30033"
 msgid "Clear Continue watching"
 msgstr ""
+
+msgctxt "#30034"
+msgid "Use add-on specific integrations (e.g. Crunchyroll continue watching)"
+msgstr ""
